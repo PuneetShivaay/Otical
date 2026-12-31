@@ -5,7 +5,7 @@ import { Badge, Icon, PageHeader, Reveal, Section } from '@/components/ui';
 export const metadata = {
   title: 'Free Tools',
   description:
-    'Free, open-source tools built by Otical — text utilities, a password generator and a client-side compute lab. No signup required.',
+    'Free, open-source tools built by Otical — text utilities, a job-application autofill extension, interactive coding labs and a client-side compute lab. No signup required.',
 };
 
 /**

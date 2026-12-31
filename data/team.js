@@ -17,13 +17,6 @@ export const team = [
     linkedin: 'https://www.linkedin.com/in/puneetshivaay',
   },
   {
-    name: 'Ratnesh Kumar',
-    role: 'AI/ML Engineer',
-    department: 'Engineering',
-    image: '/images/team/ratnesh.jpg',
-    linkedin: 'https://www.linkedin.com/in/kratnesh',
-  },
-  {
     name: 'Dheeraj Kumar',
     role: 'Blockchain Developer',
     department: 'Engineering',

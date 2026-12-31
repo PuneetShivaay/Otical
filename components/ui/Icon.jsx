@@ -45,6 +45,8 @@ import {
   ExternalLink,
   Gamepad2,
   UploadCloud,
+  Zap,
+  GraduationCap,
 } from 'lucide-react';
 
 const iconMap = {
@@ -78,6 +80,8 @@ const iconMap = {
   ExternalLink,
   Gamepad2,
   UploadCloud,
+  Zap,
+  GraduationCap,
 };
 
 /** Usage: <Icon name={service.icon} className="h-5 w-5" /> */
