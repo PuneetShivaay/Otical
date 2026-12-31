@@ -20,6 +20,30 @@
 
 export const tools = [
   {
+    slug: "fylo",
+    title: "Fylo",
+    icon: "Zap",
+    summary: "A Chrome extension that fills job applications in one click.",
+    description:
+      "Fills job applications from your saved profiles and answers, then lets you review every field and submit it yourself — 100% local storage, no network requests, no account.",
+    liveUrl: "https://oticalfylo.vercel.app",
+    tags: ["Chrome extension", "Privacy-first", "Free"],
+    free: true,
+    openSource: true,
+  },
+  {
+    slug: "guruphoria-labs",
+    title: "GuruphoriaLabs",
+    icon: "GraduationCap",
+    summary: "Interactive coding labs — predict the output, then run it step by step.",
+    description:
+      "Predict what the code prints, watch it execute step by step, then change it in the lab. Free, with no sign-up required.",
+    liveUrl: "https://guruphorialabs.netlify.app",
+    tags: ["JavaScript", "Learning", "Free"],
+    free: true,
+    openSource: true,
+  },
+  {
     slug: "textutils",
     title: "Otical TextUtils",
     icon: "Type",
