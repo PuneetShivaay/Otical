@@ -45,11 +45,11 @@ export const navItems = [
  */
 export const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/oticalofficial', icon: 'Linkedin' },
-  { label: 'GitHub', href: 'https://github.com/oticalofficial', icon: 'Github' },
   { label: 'YouTube', href: 'https://www.youtube.com/@oticalofficial', icon: 'Youtube' },
   { label: 'Instagram', href: 'https://www.instagram.com/oticalofficial', icon: 'Instagram' },
   { label: 'Facebook', href: 'https://www.facebook.com/otical', icon: 'Facebook' },
   { label: 'X', href: 'https://x.com/oticalofficial', icon: 'Twitter' },
+  { label: 'GitHub', href: 'https://github.com/oticalofficial', icon: 'Github' },
   { label: 'Linktree', href: 'https://linktr.ee/otical', icon: 'Link2' },
 ];
 

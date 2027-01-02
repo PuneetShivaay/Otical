@@ -127,7 +127,7 @@ export const caseStudies = [
   },
 
   {
-    slug: 'mohak-the-vibe',
+    slug: 'mohakthevibe',
     client: 'Mohak The Vibe',
     title: 'Brand and storefront for a marketplace jewellery label',
     summary:
@@ -135,7 +135,7 @@ export const caseStudies = [
     services: ['web-development', 'ui-ux-design'],
     industry: 'Ecommerce / Fashion',
     year: '2024',
-    liveUrl: 'https://mohak-the-vibe.web.app',
+    liveUrl: 'https://mohakthevibe.vercel.app/',
     // TODO(client): confirm the narrative below. Written from the brief only —
     // scope, dates and any commercial outcome still need checking with the client.
     challenge:
