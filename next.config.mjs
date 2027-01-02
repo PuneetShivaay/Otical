@@ -17,6 +17,12 @@ const nextConfig = {
         destination: '/work',
         permanent: true,
       },
+      {
+        // Case study slug was renamed; keep the old URL's ranking and links.
+        source: '/work/mohak-the-vibe',
+        destination: '/work/mohakthevibe',
+        permanent: true,
+      },
     ];
   },
 };
