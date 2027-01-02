@@ -47,6 +47,7 @@ import {
   UploadCloud,
   Zap,
   GraduationCap,
+  Play,
 } from 'lucide-react';
 
 const iconMap = {
@@ -82,6 +83,7 @@ const iconMap = {
   UploadCloud,
   Zap,
   GraduationCap,
+  Play,
 };
 
 /** Usage: <Icon name={service.icon} className="h-5 w-5" /> */

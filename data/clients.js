@@ -21,7 +21,7 @@ export const clients = [
   { name: 'Kasaya Spices', logo: '/images/clients/KasayaSpices.png', caseStudySlug: null },
   { name: 'MMP', logo: '/images/clients/MMP.png', caseStudySlug: null },
   { name: 'MindPick', logo: '/images/clients/MindPick.png', caseStudySlug: 'mindpick-publishers' },
-  { name: 'Mohak', logo: '/images/clients/Mohak.png', caseStudySlug: 'mohak-the-vibe' },
+  { name: 'Mohak', logo: '/images/clients/Mohak.png', caseStudySlug: 'mohakthevibe' },
   { name: 'RecCloth', logo: '/images/clients/RecCloth.png', caseStudySlug: null },
   { name: 'Renere', logo: '/images/clients/Renere.png', caseStudySlug: null },
   { name: 'Sahaj Sahyog', logo: '/images/clients/SahajSahyog.png', caseStudySlug: null },

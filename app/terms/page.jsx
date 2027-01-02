@@ -1,11 +1,13 @@
 import { site } from '@/data';
 import { Container, PageHeader, Section } from '@/components/ui';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Terms of Use',
   description:
     'The terms that apply when you use the Otical website, including content ownership, enquiries and limits of liability.',
-};
+  path: '/terms',
+});
 
 /**
  * Terms of use.

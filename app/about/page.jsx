@@ -9,12 +9,14 @@ import {
 import Team from '@/components/sections/Team';
 import { CTABanner } from '@/components/sections';
 import { Card, Icon, PageHeader, Reveal, Section } from '@/components/ui';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'About',
   description:
     'Otical is a technology partner covering design, engineering and infrastructure in one team — so nothing is lost between vendors.',
-};
+  path: '/about',
+});
 
 /**
  * About page.

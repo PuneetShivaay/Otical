@@ -3,7 +3,10 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ThemeScript from '@/components/layout/ThemeScript';
 import { site, socialLinks } from '@/data/site';
+import { pageMetadata } from '@/lib/seo';
 import { Inter, Sora } from 'next/font/google';
+
+const homeMetadata = pageMetadata({ description: site.description, path: '/' });
 
 /*
  * Fonts are loaded through next/font, which self-hosts them, preloads them and
@@ -64,20 +67,11 @@ export const metadata = {
       'max-video-preview': -1,
     },
   },
-  openGraph: {
-    type: 'website',
-    locale: 'en_IN',
-    url: site.url,
-    siteName: site.name,
-    title: `${site.name} — ${site.positioning}`,
-    description: site.description,
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${site.name} — ${site.positioning}`,
-    description: site.description,
-  },
-  alternates: { canonical: '/' },
+  // Defaults for the home page. No `alternates` here: a canonical in the
+  // layout is inherited by every page that doesn't set one, pointing them all
+  // at '/'. Each page sets its own via pageMetadata() in lib/seo.js.
+  openGraph: homeMetadata.openGraph,
+  twitter: homeMetadata.twitter,
 };
 
 export const viewport = {

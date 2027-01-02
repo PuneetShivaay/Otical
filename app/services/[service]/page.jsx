@@ -8,8 +8,8 @@ import {
   processSteps,
   caseStudies,
   caseStudyHref,
-  site,
 } from '@/data';
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
 import { CTABanner } from '@/components/sections';
 import {
   Badge,
@@ -45,16 +45,11 @@ export function generateMetadata({ params }) {
   const service = getServiceBySlug(params.service);
   if (!service) return {};
 
-  return {
+  return pageMetadata({
     title: service.title,
     description: service.description,
-    alternates: { canonical: serviceHref(service.slug) },
-    openGraph: {
-      title: `${service.title} | ${site.name}`,
-      description: service.description,
-      url: `${site.url}${serviceHref(service.slug)}`,
-    },
-  };
+    path: serviceHref(service.slug),
+  });
 }
 
 export default function ServicePage({ params }) {
@@ -76,6 +71,19 @@ export default function ServicePage({ params }) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Safe: built from our own data file, not user input.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbSchema([
+              { name: 'Services', path: '/services' },
+              { name: service.title, path: serviceHref(service.slug) },
+            ])
+          ),
+        }}
+      />
+
       {/* ---------------- Header ---------------- */}
       <Container className="pt-32 sm:pt-40">
         <Link

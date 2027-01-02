@@ -8,12 +8,14 @@ import {
 } from '@/data';
 import ContactForm from '@/components/sections/ContactForm';
 import { Card, Icon, PageHeader, Section } from '@/components/ui';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Contact',
   description:
     'Tell us about your project. We reply within one working day — web, mobile, design, AI, cloud, blockchain and security.',
-};
+  path: '/contact',
+});
 
 /**
  * Contact page.
