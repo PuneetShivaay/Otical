@@ -7,6 +7,8 @@ import {
   ServicesOverview,
   Testimonials,
 } from '@/components/sections';
+import { site } from '@/data/site';
+import { pageMetadata } from '@/lib/seo';
 
 /**
  * Home page.
@@ -21,9 +23,7 @@ import {
  * The home page inherits its title from the layout's `default`, but needs its
  * own canonical so `/` never competes with a duplicate URL.
  */
-export const metadata = {
-  alternates: { canonical: '/' },
-};
+export const metadata = pageMetadata({ description: site.description, path: '/' });
 
 export default function Home() {
   return (

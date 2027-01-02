@@ -13,6 +13,9 @@ export const site = {
   url: 'https://otical.vercel.app',
   email: 'oticalmail@gmail.com',
   phone: '+91 854 508 3648',
+  // Project demo videos — /work/demos and the case study pages read this
+  // playlist live. Titles, descriptions and thumbnails are edited on YouTube.
+  youtubePlaylistId: 'PLSqAh41VM_oE',
 };
 
 /** Primary navigation. Navbar must render THIS — never its own copy. */

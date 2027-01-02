@@ -1,11 +1,13 @@
 import { site } from '@/data';
 import { Container, PageHeader, Section } from '@/components/ui';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Privacy Policy',
   description:
     'How Otical collects, uses and protects the personal information you share through this website.',
-};
+  path: '/privacy',
+});
 
 /**
  * Privacy policy.

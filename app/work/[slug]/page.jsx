@@ -7,8 +7,9 @@ import {
   caseStudyHref,
   getServiceBySlug,
   serviceHref,
-  site,
 } from '@/data';
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
+import { findCaseStudyVideo, getPlaylistVideos, videoSchema } from '@/lib/youtube';
 import { CTABanner } from '@/components/sections';
 import {
   Badge,
@@ -17,6 +18,7 @@ import {
   Icon,
   Reveal,
   Section,
+  YouTubeEmbed,
 } from '@/components/ui';
 
 /**
@@ -53,23 +55,27 @@ export function generateMetadata({ params }) {
   const study = getCaseStudyBySlug(params.slug);
   if (!study) return {};
 
-  return {
+  return pageMetadata({
     title: `${study.client} — ${study.title}`,
     description: study.summary,
-    alternates: { canonical: caseStudyHref(study.slug) },
-    openGraph: {
-      title: `${study.client} — ${study.title}`,
-      description: study.summary,
-      url: `${site.url}${caseStudyHref(study.slug)}`,
-      type: 'article',
-    },
-  };
+    path: caseStudyHref(study.slug),
+    type: 'article',
+  });
 }
 
-export default function CaseStudyPage({ params }) {
+/** Re-reads the demo playlist daily. See lib/youtube.js. */
+export const revalidate = 86400;
+
+export default async function CaseStudyPage({ params }) {
   const study = getCaseStudyBySlug(params.slug);
 
   if (!study) notFound();
+
+  // The video is optional here, so a feed failure falls back to the cover
+  // image rather than failing the page (unlike /work/demos).
+  const video = await getPlaylistVideos()
+    .then((videos) => findCaseStudyVideo(videos, study.slug))
+    .catch(() => null);
 
   const meta = [
     { label: 'Client', value: study.client },
@@ -84,6 +90,19 @@ export default function CaseStudyPage({ params }) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Safe: built from our own data file, not user input.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbSchema([
+              { name: 'Work', path: '/work' },
+              { name: study.title, path: caseStudyHref(study.slug) },
+            ])
+          ),
+        }}
+      />
+
       <Container className="pt-32 sm:pt-40">
         <Link
           href="/work"
@@ -120,17 +139,35 @@ export default function CaseStudyPage({ params }) {
           )}
         </div>
 
-        {/* Cover */}
-        <div className="relative mt-12 aspect-[21/9] overflow-hidden rounded-2xl border border-border-subtle bg-surface">
-          <Image
-            src={study.cover}
-            alt={`${study.client} project preview`}
-            fill
-            sizes="100vw"
-            className="object-contain"
-            priority
-          />
-        </div>
+        {/* Cover — the demo video when the playlist has one for this study */}
+        {video ? (
+          <>
+            <script
+              type="application/ld+json"
+              // Safe: built from the YouTube feed with JSON.stringify.
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema(video)) }}
+            />
+            <YouTubeEmbed
+              id={video.id}
+              title={video.title}
+              thumbnail={video.thumbnail}
+              sizes="100vw"
+              priority
+              className="mt-12 rounded-2xl border border-border-subtle"
+            />
+          </>
+        ) : (
+          <div className="relative mt-12 aspect-[21/9] overflow-hidden rounded-2xl border border-border-subtle bg-surface">
+            <Image
+              src={study.cover}
+              alt={`${study.client} project preview`}
+              fill
+              sizes="100vw"
+              className="object-contain"
+              priority
+            />
+          </div>
+        )}
 
         {/* Key facts */}
         <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border-subtle bg-border-subtle sm:grid-cols-3">

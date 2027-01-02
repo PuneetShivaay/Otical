@@ -1,12 +1,14 @@
 import { tools, toolHref } from '@/data';
 import { CTABanner } from '@/components/sections';
 import { Badge, Icon, PageHeader, Reveal, Section } from '@/components/ui';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Free Tools',
   description:
     'Free, open-source tools built by Otical — text utilities, a job-application autofill extension, interactive coding labs and a client-side compute lab. No signup required.',
-};
+  path: '/tools',
+});
 
 /**
  * Tools showcase.

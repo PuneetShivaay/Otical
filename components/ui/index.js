@@ -15,3 +15,4 @@ export { default as PageHeader } from './PageHeader';
 export { default as Reveal } from './Reveal';
 export { default as Section } from './Section';
 export { default as SectionHeading } from './SectionHeading';
+export { default as YouTubeEmbed } from './YouTubeEmbed';

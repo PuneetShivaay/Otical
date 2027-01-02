@@ -13,12 +13,14 @@ import {
   Reveal,
   Section,
 } from '@/components/ui';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Services',
   description:
     'Web, mobile, design, AI, blockchain, IoT and Industrial Automation, cloud, security and consulting — every layer of your digital stack, delivered by one accountable team.',
-};
+  path: '/services',
+});
 
 /**
  * Services index.

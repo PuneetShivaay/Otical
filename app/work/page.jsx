@@ -1,5 +1,5 @@
 import { caseStudies, caseStudyHref, getServiceBySlug } from '@/data';
-import { CTABanner } from '@/components/sections';
+import { CTABanner, LatestDemos } from '@/components/sections';
 import {
   Badge,
   Card,
@@ -9,12 +9,17 @@ import {
   Section,
   SectionHeading,
 } from '@/components/ui';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Work',
   description:
     'Selected projects from Otical — web and mobile products, design, and the infrastructure behind them.',
-};
+  path: '/work',
+});
+
+/** LatestDemos reads the YouTube playlist; re-check it daily. */
+export const revalidate = 86400;
 
 export default function WorkPage() {
   return (
@@ -28,11 +33,14 @@ export default function WorkPage() {
         />
       </Container>
 
-      <Section spacing="default">
+      <LatestDemos />
+
+      <Section spacing="default" className="pt-8 lg:pt-10">
+        <SectionHeading eyebrow="Case studies" title="How we solved it" />
         {caseStudies.length === 0 ? (
-          <p className="text-fg-muted">Case studies are on the way.</p>
+          <p className="mt-10 text-fg-muted">Case studies are on the way.</p>
         ) : (
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {caseStudies.map((study, index) => (
               <Reveal key={study.slug} delay={index * 0.06}>
                 <Card href={caseStudyHref(study.slug)} className="group h-full">
@@ -41,7 +49,7 @@ export default function WorkPage() {
                       <Badge key={slug}>{getServiceBySlug(slug)?.title ?? slug}</Badge>
                     ))}
                   </div>
-                  <h2 className="mt-4 text-xl font-semibold text-fg">{study.title}</h2>
+                  <h3 className="mt-4 text-xl font-semibold text-fg">{study.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-fg-muted">
                     {study.summary}
                   </p>
